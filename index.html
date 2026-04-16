@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te amo ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        /* coração principal */
+        .heart {
+            position: absolute;
+            width: 35vw;
+            height: 35vw;
+            max-width: 220px;
+            max-height: 220px;
+            background: red;
+            transform: rotate(-45deg);
+            animation: beat 1s infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 35vw;
+            height: 35vw;
+            max-width: 220px;
+            max-height: 220px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 50%;
+            top: 0;
+        }
+
+        @keyframes beat {
+            0% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.1); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        /* texto */
+        .text {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 6vw;
+            font-weight: bold;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* botão música (maior pra dedo) */
+        .music-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* corações subindo */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 5vw;
+            animation: subir linear infinite;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="heart"></div>
+    <div class="text">Te amo Flavia ❤️</div>
+
+    <button class="music-btn" onclick="tocarMusica()">🎵 Música</button>
+
+    <audio id="musica" loop>
+        <source src="baile.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function tocarMusica() {
+            document.getElementById("musica").play();
+        }
+
+        function criarCoracao() {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(criarCoracao, 300);
+    </script>
+
+</body>
+</html>
